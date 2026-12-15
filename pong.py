@@ -5,7 +5,6 @@ SIZE = 64
 PADDLE_H = 12
 STAY, UP, DOWN = 0, 1, 2
 
-
 class Pong:
     def __init__(self):
         self.left_y = self.right_y = (SIZE - PADDLE_H) // 2
@@ -52,7 +51,7 @@ class Pong:
     def _bounce(self, paddle_y, face_x):
         if paddle_y - 1 <= self.by <= paddle_y + PADDLE_H - 1:
             offset = (self.by + 1) - (paddle_y + PADDLE_H // 2)
-            self.vy = max(-2, min(2, round(offset / 3)))
+            self.vy = max(-2, min(2, round(offset / 1.75)))
             self.vx = -self.vx
             self.bx = face_x
 
@@ -62,7 +61,6 @@ class Pong:
         f[self.right_y:self.right_y + PADDLE_H, 60:62] = 255
         f[self.by:self.by + 2, max(0, self.bx):max(0, self.bx + 2)] = 255
         return f
-
 
 def main():
     import pygame
@@ -80,7 +78,6 @@ def main():
         pygame.display.flip()
         clock.tick(30)
     pygame.quit()
-
 
 if __name__ == "__main__":
     main()
